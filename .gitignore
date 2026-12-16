@@ -228,6 +228,7 @@ dist/
 *.tsbuildinfo
 
 # Mariphony workspace & media artifacts
+!/web/src/lib/
 .venv/
 .coverage
 .env
