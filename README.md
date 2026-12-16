@@ -1,72 +1,59 @@
 # mariphony-studio
 
+<p>
+  <img src="https://img.shields.io/badge/release-v0.1.1-0F0F12?style=flat-square&labelColor=09090B&color=38BDF8" alt="v0.1.1" />
+  <img src="https://img.shields.io/badge/cockpit-5%20Live%20Workspaces-0F0F12?style=flat-square&labelColor=09090B&color=10B981" alt="5 Live Workspaces" />
+  <img src="https://img.shields.io/badge/stack-React%2019%20%C2%B7%20Three.js%20%C2%B7%20MapLibre-0F0F12?style=flat-square&labelColor=09090B&color=F59E0B" alt="React 19 Three.js MapLibre" />
+  <img src="https://img.shields.io/badge/license-Apache--2.0-0F0F12?style=flat-square&labelColor=09090B&color=A1A1AA" alt="Apache-2.0" />
+</p>
+
 **Unified minimalist scientific instrument cockpit and Docker Compose orchestrator for the 8-repository Mariphony marine bioacoustics ecosystem.**
 
-Marine bioacoustics workflows are typically split across disconnected MATLAB scripts, desktop spectrogram tools, GIS clients, and static PDF reports. `mariphony-studio` unifies all five live Mariphony FastAPI microservices (`:8000`–`:8004`) inside one restrained `#09090B` dark instrument interface built with React 19, TypeScript, Three.js, MapLibre GL, Deck.gl, ECharts, and a 60fps Canvas spectrogram engine—with graceful local reference fallbacks whenever a backend is offline.
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/demo-tank-3d.gif" alt="3D Tank Calibrator, Particle Motion & Acidification Demo" width="100%" />
+      <sub><strong>Physics (<code>:8000</code>)</strong> — 3D standing-wave cavity, <code>kr &lt; 1</code> motion, and pH absorption</sub>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/demo-twin-policy.gif" alt="Ocean Twin & Policy Slowdown Corridor Demo" width="100%" />
+      <sub><strong>Ocean Twin (<code>:8003</code>) &amp; Policy (<code>:8004</code>)</strong> — Dark fleet, PCoD, Rulebook <code>2026.1</code>, EIA</sub>
+    </td>
+  </tr>
+</table>
+
+`mariphony-studio` unifies all five live Mariphony FastAPI microservices (`:8000`–`:8004`) inside one restrained `#09090B` dark instrument interface built with React 19, TypeScript, Three.js, MapLibre GL, Deck.gl, ECharts 6, and a 60fps Canvas spectrogram engine—with graceful local reference fallbacks whenever a backend is offline.
 
 ---
 
 ## Live Workspace Gallery
 
-### 1. Physics Workbench (`mariphony-physics :8000`)
-![3D Tank Calibrator showing standing-wave mid-depth slice and modal resonance spectrum](docs/assets/physics-tank-3d.png)
-
-| Particle Motion (`kr < 1` Near-Field) | Ocean Acidification (`pH 8.1 vs 7.7`) |
+| Sound Vault (`:8001`) & AI Workbench (`:8002`) | Policy & Routing (`:8004`) |
 | :---: | :---: |
-| ![Particle Motion](docs/assets/physics-particle-motion.png) | ![Acidification](docs/assets/physics-acidification.png) |
+| ![Sound Vault & AI Demo](docs/assets/demo-vault-ai.gif) | ![Policy & Routing](docs/assets/policy-routing.png) |
 
-### 2. Sound Vault (`mariphony-vault :8001`)
-![60fps tiled spectrogram workspace with ice colormap and BIO.MYSTERY tagger](docs/assets/vault-spectrogram-atlas.png)
+<details>
+<summary><strong>Full-Resolution Static Screenshots (All 5 Workspaces)</strong></summary>
 
-### 3. AI Workbench (`mariphony-ai :8002`)
-![AI Workbench showing Gamma-Poisson posterior, ecoacoustic indices, and 3-stem mixer](docs/assets/ai-workbench.png)
+- ![3D Tank Calibrator](docs/assets/physics-tank-3d.png)
+- ![Particle Motion](docs/assets/physics-particle-motion.png)
+- ![Acidification](docs/assets/physics-acidification.png)
+- ![Sound Vault Spectrogram](docs/assets/vault-spectrogram-atlas.png)
+- ![AI Workbench](docs/assets/ai-workbench.png)
+- ![Ocean Twin](docs/assets/twin-ocean-map.png)
 
-### 4. Ocean Twin (`mariphony-twin :8003`)
-![Ocean Twin MapLibre + Deck.gl dark fleet map and 20-year PCoD population trajectory](docs/assets/twin-ocean-map.png)
-
-### 5. Policy & Routing (`mariphony-policy :8004`)
-![Policy & Routing Multi-Taxa Compliance Matrix, Whale-Safe Slowdown Corridor, and Automated EIA Draft](docs/assets/policy-routing.png)
-
----
-
-## Architecture
-
-```mermaid
-flowchart TB
-    UI["mariphony-studio/web (:5173)<br/>React 19 · Three.js · MapLibre GL · Deck.gl · ECharts · Canvas"]
-    PHY["mariphony-physics (:8000)<br/>Seawater · Particle Motion · Tank Modes"]
-    VLT["mariphony-vault (:8001)<br/>Zarr/STAC · Tiles · Defense Scrubber"]
-    AI["mariphony-ai (:8002)<br/>SSL Inference · 3-Stem · Density · Weather"]
-    TWN["mariphony-twin (:8003)<br/>Dark Fleet · Emerging Noise · PCoD · Food Web"]
-    PLC["mariphony-policy (:8004)<br/>Rulebook 2026.1 · Slowdown Routing · EIA"]
-
-    UI <--> PHY & VLT & AI & TWN & PLC
-```
+</details>
 
 ---
 
 ## Quickstart
 
-### Local Development
 ```bash
-cp .env.example .env
-cd web
-npm ci
-npm run dev
-```
-Open `http://127.0.0.1:5173`. Top-bar status indicators (`PHY`, `VLT`, `AI`, `TWN`, `PLC`) light up emerald as each FastAPI service comes online.
-
-### Full Ecosystem via Docker Compose
-```bash
+# Full ecosystem via Docker Compose
 docker compose up --build
-```
 
-### Quality Checks
-```bash
-cd web
-npm run typecheck
-npm run lint
-npm run build
+# Or local web cockpit (:5173)
+cp .env.example .env && cd web && npm ci && npm run dev
 ```
 
 ---
@@ -80,19 +67,4 @@ npm run build
 
 ---
 
-## Mariphony Ecosystem
-
-| Repository | Role | Service Port |
-| :--- | :--- | :--- |
-| [**mariphony-spec**](https://github.com/Mariphony/mariphony-spec) | Universal Ocean Sound EOV schemas, ontology, CLI | Library / CLI |
-| [**mariphony-physics**](https://github.com/Mariphony/mariphony-physics) | Seawater absorption, particle motion, lab tank calibrator | `:8000` |
-| [**mariphony-vault**](https://github.com/Mariphony/mariphony-vault) | Zarr/STAC archive, defense acoustic scrubber, mystery atlas | `:8001` |
-| [**mariphony-ai**](https://github.com/Mariphony/mariphony-ai) | Physics-informed SSL model, 3-stem separator, density, ONNX | `:8002` |
-| [**mariphony-twin**](https://github.com/Mariphony/mariphony-twin) | Non-AIS dark fleet, emerging noise, PCoD, food-web cascades | `:8003` |
-| [**mariphony-policy**](https://github.com/Mariphony/mariphony-policy) | Multi-taxa rulebook, whale-safe routing, EIA reports, reef restoration | `:8004` |
-| [**mariphony-hw**](https://github.com/Mariphony/mariphony-hw) | Parametric CAD, JFET AFE electronics, C11 firmware, HIL tools | Hardware / C11 |
-| [**mariphony-studio**](https://github.com/Mariphony/mariphony-studio) | Unified 5-workspace scientific cockpit & Docker orchestrator | `:5173` |
-
-## License
-
-Licensed under the [Apache License 2.0](LICENSE).
+**Mariphony Ecosystem:** [`mariphony-spec`](https://github.com/Mariphony/mariphony-spec) · [`mariphony-physics`](https://github.com/Mariphony/mariphony-physics) · [`mariphony-vault`](https://github.com/Mariphony/mariphony-vault) · [`mariphony-ai`](https://github.com/Mariphony/mariphony-ai) · [`mariphony-twin`](https://github.com/Mariphony/mariphony-twin) · [`mariphony-policy`](https://github.com/Mariphony/mariphony-policy) · [`mariphony-hw`](https://github.com/Mariphony/mariphony-hw) · [**`mariphony-studio`**](https://github.com/Mariphony/mariphony-studio) · [Apache-2.0](LICENSE)
