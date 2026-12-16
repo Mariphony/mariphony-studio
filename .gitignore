@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node / web build artifacts
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Mariphony workspace & media artifacts
+.venv/
+.coverage
+.env
+*.wav
+*.zarr
+*.db
+*.sqlite*
+.DS_Store
+Thumbs.db
+

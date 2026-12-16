@@ -1,0 +1,125 @@
+name: mariphony-studio
+
+# The sibling Mariphony services are mounted from the parent directory.
+# Layout expected on the host:
+#   <ecosystem>/mariphony-studio   (this repository)
+#   <ecosystem>/mariphony-physics, mariphony-vault, mariphony-ai, mariphony-twin, mariphony-policy
+
+x-python-service: &python-service
+  image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+  working_dir: /workspace
+  volumes:
+    - ..:/workspace
+    - uv-cache:/root/.cache/uv
+  environment:
+    UV_PROJECT_ENVIRONMENT: /opt/venv
+    UV_LINK_MODE: copy
+    MARIPHONY_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+
+x-healthcheck: &service-healthcheck
+  interval: 15s
+  timeout: 5s
+  retries: 5
+  start_period: 40s
+
+services:
+  physics:
+    <<: *python-service
+    command: >
+      sh -c "uv sync --project mariphony-physics --no-dev --extra api &&
+             uv run --project mariphony-physics --no-sync
+             uvicorn api.main:app --host 0.0.0.0 --port 8000 --app-dir mariphony-physics"
+    ports:
+      - "8000:8000"
+    healthcheck:
+      <<: *service-healthcheck
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+
+  vault:
+    <<: *python-service
+    environment:
+      UV_PROJECT_ENVIRONMENT: /opt/venv
+      UV_LINK_MODE: copy
+      MARIPHONY_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      MARIPHONY_VAULT_DATA_DIR: /workspace/mariphony-vault/data
+    command: >
+      sh -c "uv sync --project mariphony-vault --no-dev &&
+             uv run --project mariphony-vault --no-sync
+             uvicorn api.main:app --host 0.0.0.0 --port 8001 --app-dir mariphony-vault"
+    ports:
+      - "8001:8001"
+    volumes:
+      - ..:/workspace
+      - uv-cache:/root/.cache/uv
+      - vault-data:/workspace/mariphony-vault/data
+    healthcheck:
+      <<: *service-healthcheck
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+
+  ai:
+    <<: *python-service
+    environment:
+      UV_PROJECT_ENVIRONMENT: /opt/venv
+      UV_LINK_MODE: copy
+      MARIPHONY_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      MARIPHONY_AI_CHECKPOINT: ${MARIPHONY_AI_CHECKPOINT:-}
+    command: >
+      sh -c "uv sync --project mariphony-ai --no-dev &&
+             uv run --project mariphony-ai --no-sync
+             uvicorn api.main:app --host 0.0.0.0 --port 8002 --app-dir mariphony-ai"
+    ports:
+      - "8002:8002"
+    healthcheck:
+      <<: *service-healthcheck
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health')"]
+
+  twin:
+    <<: *python-service
+    command: >
+      sh -c "uv sync --project mariphony-twin --no-dev &&
+             uv run --project mariphony-twin --no-sync
+             uvicorn api.main:app --host 0.0.0.0 --port 8003 --app-dir mariphony-twin"
+    ports:
+      - "8003:8003"
+    healthcheck:
+      <<: *service-healthcheck
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/health')"]
+
+  policy:
+    <<: *python-service
+    command: >
+      sh -c "uv sync --project mariphony-policy --no-dev &&
+             uv run --project mariphony-policy --no-sync
+             uvicorn api.main:app --host 0.0.0.0 --port 8004 --app-dir mariphony-policy"
+    ports:
+      - "8004:8004"
+    healthcheck:
+      <<: *service-healthcheck
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8004/health')"]
+
+  studio:
+    image: node:24-alpine
+    working_dir: /app
+    volumes:
+      - ./web:/app
+      - studio-node-modules:/app/node_modules
+    environment:
+      VITE_PHYSICS_URL: ${VITE_PHYSICS_URL:-http://127.0.0.1:8000}
+      VITE_VAULT_URL: ${VITE_VAULT_URL:-http://127.0.0.1:8001}
+      VITE_AI_URL: ${VITE_AI_URL:-http://127.0.0.1:8002}
+      VITE_TWIN_URL: ${VITE_TWIN_URL:-http://127.0.0.1:8003}
+      VITE_POLICY_URL: ${VITE_POLICY_URL:-http://127.0.0.1:8004}
+    command: sh -c "npm ci --no-audit --no-fund && npm run dev -- --host 0.0.0.0 --port 5173"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - physics
+      - vault
+      - ai
+      - twin
+      - policy
+
+volumes:
+  uv-cache:
+  vault-data:
+  studio-node-modules:
