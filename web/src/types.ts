@@ -4,7 +4,7 @@ export type Workspace = 'physics' | 'vault' | 'ai' | 'twin' | 'policy'
 
 export type RiskScore = 'SAFE' | 'CAUTION' | 'SEVERE_ARTIFACT'
 export type BoundaryCondition = 'rigid_all_walls' | 'pressure_release_surface'
-export type PhysicsView = 'tank' | 'particle' | 'acidification'
+export type PhysicsView = 'tank' | 'particle' | 'acidification' | 'raytrace'
 
 export interface AbsorptionRequest {
   temperature_c: number
@@ -95,6 +95,50 @@ export interface TankModesResponse {
   relative_detuning: number
   modes: TankMode[]
   standing_wave_slice: StandingWaveSlice
+}
+
+export type RayProfileKind = 'munk' | 'thermocline' | 'isovelocity'
+
+export interface RayTraceRequest {
+  profile: RayProfileKind
+  frequency_hz: number
+  source_depth_m: number
+  max_range_m: number
+  water_depth_m: number
+  n_rays: number
+  min_angle_deg: number
+  max_angle_deg: number
+  range_grid_count: number
+  depth_grid_count: number
+  ph: number
+  ice_draft_m: number
+}
+
+export interface RayPathDto {
+  launch_angle_deg: number
+  ranges_m: number[]
+  depths_m: number[]
+  surface_bounces: number
+  bottom_bounces: number
+}
+
+export interface RayTraceResponse {
+  frequency_hz: number
+  source_depth_m: number
+  ranges_m: number[]
+  depths_m: number[]
+  tl_coherent_db: number[][]
+  tl_incoherent_db: number[][]
+  rays: RayPathDto[]
+}
+
+export interface HmdSpectrumResponse {
+  product_id: string
+  recording_id: string
+  unit: string
+  crossover_hz: number
+  frequency_hz: number[]
+  psd_db: number[][]
 }
 
 /* ---------- Vault API ---------- */

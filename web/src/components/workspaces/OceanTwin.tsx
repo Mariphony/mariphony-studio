@@ -95,6 +95,25 @@ interface CascadeApiResponse {
   final_biomass_change_pct: Record<string, number>
 }
 
+interface SobolIndexDto {
+  parameter: string
+  label: string
+  first_order_si: number
+  total_effect_sti: number
+  interaction_strength: number
+  rank: number
+}
+
+interface PcodSensitivityApiResponse {
+  taxon: string
+  taxon_label: string
+  n_base_samples: number
+  total_model_evaluations: number
+  mean_final_change_pct: number
+  std_final_change_pct: number
+  indices: SobolIndexDto[]
+}
+
 interface OceanTwinProps {
   online: boolean | null
   onProbe: () => void
@@ -117,6 +136,7 @@ export function OceanTwin({ online, onProbe }: OceanTwinProps) {
   // Emerging source state
   const [sourceKind, setSourceKind] = useState<SourceKind>('deep_sea_mining')
   const [waterPh, setWaterPh] = useState(8.0)
+  const [propagationMode, setPropagationMode] = useState<'analytical' | 'ray_trace'>('analytical')
 
   // Multi-stressor state
   const [thermalAnomalyC, setThermalAnomalyC] = useState(1.5)
@@ -180,6 +200,20 @@ export function OceanTwin({ online, onProbe }: OceanTwinProps) {
     ),
   )
 
+  const sensitivityReq = useDebouncedRequest<PcodSensitivityApiResponse>(
+    service.url,
+    online === false ? null : '/v1/ecology/pcod-sensitivity',
+    useMemo(
+      () => ({
+        taxon,
+        years: 20,
+        n_base_samples: 64,
+        seed: 42,
+      }),
+      [taxon],
+    ),
+  )
+
   const sourcePayload = useMemo(() => {
     const srcMap: Record<SourceKind, Record<string, unknown>> = {
       deep_sea_mining: { source_type: 'deep_sea_mining', collector_sl_db: 188 + miningIntensity * 0.1 },
@@ -198,8 +232,10 @@ export function OceanTwin({ online, onProbe }: OceanTwinProps) {
       origin_lat_deg: 43.9,
       origin_lon_deg: -62.9,
       ranges_m: [100, 500, 1000, 2500, 5000, 10000, 25000],
+      propagation_mode: propagationMode,
+      sound_speed_profile: sourceKind === 'deep_sea_mining' ? 'munk' : 'thermocline',
     }
-  }, [miningIntensity, sourceKind, waterPh])
+  }, [miningIntensity, propagationMode, sourceKind, waterPh])
 
   const sourceReq = useDebouncedRequest<SourceFootprintApiResponse>(
     service.url,
@@ -707,6 +743,18 @@ export function OceanTwin({ online, onProbe }: OceanTwinProps) {
               <option value="autonomous_marine_drone">Autonomous marine drone</option>
             </select>
             <div className="mt-14">
+              <Seg
+                full
+                label="Propagation solver"
+                value={propagationMode}
+                onChange={setPropagationMode}
+                options={[
+                  { value: 'analytical', label: 'Analytical' },
+                  { value: 'ray_trace', label: '2D Ray Trace' },
+                ]}
+              />
+            </div>
+            <div className="mt-14">
               <Param
                 label="Seawater pH"
                 value={waterPh}
@@ -940,7 +988,7 @@ export function OceanTwin({ online, onProbe }: OceanTwinProps) {
                 />
                 <span className="panel-meta">
                   {module === 'sources' && sourceReq.data
-                    ? `α = ${sourceReq.data.absorption_db_per_km.toFixed(4)} dB/km`
+                    ? `${propagationMode === 'ray_trace' ? '2D Beam · ' : ''}α = ${sourceReq.data.absorption_db_per_km.toFixed(4)} dB/km`
                     : `${effectiveDays} d/yr`}
                 </span>
               </span>
@@ -949,6 +997,45 @@ export function OceanTwin({ online, onProbe }: OceanTwinProps) {
             <Chart option={chartOption} />
           </Panel>
         </div>
+
+        {module === 'pcod' && sensitivityReq.data && (
+          <Panel
+            label="PCoD Global Sensitivity (Sobol S_i / S_Ti · Saltelli 2010)"
+            action={
+              <span className="panel-tools">
+                <ProvenanceBadge source="live" detail="POST :8003/v1/ecology/pcod-sensitivity" />
+                <span className="panel-meta">
+                  {sensitivityReq.data.total_model_evaluations} QMC evals
+                </span>
+              </span>
+            }
+          >
+            <div className="table-wrap">
+              <table className="data-table data-table-compact">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Parameter</th>
+                    <th className="num-cell">First-order S_i</th>
+                    <th className="num-cell">Total-effect S_Ti</th>
+                    <th className="num-cell">Interaction</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sensitivityReq.data.indices.map((row) => (
+                    <tr key={row.parameter}>
+                      <td className="num-cell">#{row.rank}</td>
+                      <td className="name">{row.label}</td>
+                      <td className="num-cell">{row.first_order_si.toFixed(3)}</td>
+                      <td className="num-cell">{row.total_effect_sti.toFixed(3)}</td>
+                      <td className="num-cell">{row.interaction_strength.toFixed(3)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Panel>
+        )}
       </section>
     </div>
   )

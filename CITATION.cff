@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "mariphony-studio: Unified Scientific Cockpit and Orchestrator for the Mariphony Marine Bioacoustics Ecosystem"
+message: "If you use mariphony-studio in your research, please cite it using the metadata from this file."
+type: software
+authors:
+  - alias: Alphalite07
+    email: anbuvetri22@gmail.com
+repository-code: "https://github.com/Mariphony/mariphony-studio"
+url: "https://github.com/Mariphony/mariphony-studio"
+license: Apache-2.0
+version: "0.2.0"
+date-released: "2026-12-16"
+keywords:
+  - scientific-visualization
+  - marine-bioacoustics
+  - threejs
+  - maplibre
+  - echarts
+  - react

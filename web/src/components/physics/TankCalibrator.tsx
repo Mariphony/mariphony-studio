@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { useDebouncedRequest } from '../../hooks/useDebouncedRequest'
 import { axisLine, axisName, axisTick, baseOption, INK, MONO, splitLine } from '../../lib/chart'
 import { SERVICE_BY_ID } from '../../lib/services'
-import type { BoundaryCondition, TankModesRequest, TankModesResponse } from '../../types'
+import type { BoundaryCondition, PhysicsView, TankModesRequest, TankModesResponse } from '../../types'
 import { Chart } from '../Chart'
 import { TankScene } from '../TankScene'
 import {
@@ -19,7 +19,7 @@ import { PhysicsTabs } from './PhysicsTabs'
 
 interface TankCalibratorProps {
   view: 'tank'
-  onViewChange: (view: 'tank' | 'particle' | 'acidification') => void
+  onViewChange: (view: PhysicsView) => void
   online: boolean | null
   onProbe: () => void
 }

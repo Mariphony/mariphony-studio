@@ -56,6 +56,17 @@ interface TaxonEvaluationApi {
   behavioural_ceiling_exceeded: boolean
 }
 
+interface WeightedAssessmentApi {
+  standard: 'nmfs_2024_v3' | 'southall_2019'
+  hearing_group: 'LF' | 'HF' | 'VHF' | 'PCW' | 'OCW'
+  label: string
+  weighted_sel_24h_db: number
+  tts_sel_limit_db: number
+  injury_sel_limit_db: number
+  sel_margin_to_injury_db: number
+  status: string
+}
+
 interface RulebookEvaluationApi {
   rulebook_version: string
   overall_status: 'PASS' | 'CAUTION' | 'FAIL' | 'NOT_ASSESSED'
@@ -64,6 +75,7 @@ interface RulebookEvaluationApi {
   fail_count: number
   masking_loss_pct: number | null
   taxon_results: TaxonEvaluationApi[]
+  weighted_assessments?: WeightedAssessmentApi[]
 }
 
 interface RoutingApiResponse {
@@ -183,6 +195,21 @@ export function PolicyRouting({ online, onProbe }: PolicyRoutingProps) {
         exposed_band_noise_db: Number(Math.max(95.0, localCompliance.receivedSplDb - 40).toFixed(2)),
       },
       rulebook_version: '2026.1',
+      spectrum: {
+        frequencies_hz: [63, 125, 250, 500, 1000, 2000, 4000, 8000],
+        band_levels_db: [
+          Number((localCompliance.receivedSplDb - 14).toFixed(1)),
+          Number((localCompliance.receivedSplDb - 10).toFixed(1)),
+          Number((localCompliance.receivedSplDb - 8).toFixed(1)),
+          Number((localCompliance.receivedSplDb - 11).toFixed(1)),
+          Number((localCompliance.receivedSplDb - 16).toFixed(1)),
+          Number((localCompliance.receivedSplDb - 21).toFixed(1)),
+          Number((localCompliance.receivedSplDb - 26).toFixed(1)),
+          Number((localCompliance.receivedSplDb - 31).toFixed(1)),
+        ],
+        duration_s: 86400,
+        impulsivity: 'non_impulsive',
+      },
     }),
     [localCompliance.particleAccelDb, localCompliance.receivedSplDb],
   )
@@ -870,6 +897,39 @@ export function PolicyRouting({ online, onProbe }: PolicyRoutingProps) {
                     </tbody>
                   </table>
                 </div>
+                {liveEval?.weighted_assessments && liveEval.weighted_assessments.length > 0 && (
+                  <div className="table-wrap mt-14">
+                    <table className="data-table data-table-compact">
+                      <thead>
+                        <tr>
+                          <th>NMFS 2024 v3.0 / Southall 2019</th>
+                          <th>Group</th>
+                          <th className="num-cell">SEL_24h</th>
+                          <th className="num-cell">Margin</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {liveEval.weighted_assessments
+                          .filter((w) => w.standard === 'nmfs_2024_v3')
+                          .map((w) => (
+                            <tr key={`${w.standard}-${w.hearing_group}`}>
+                              <td className="name">NMFS 2024 v3.0</td>
+                              <td>{w.hearing_group}</td>
+                              <td className="num-cell">{w.weighted_sel_24h_db.toFixed(1)} dB</td>
+                              <td className="num-cell">
+                                {w.sel_margin_to_injury_db >= 0 ? '+' : ''}
+                                {w.sel_margin_to_injury_db.toFixed(1)} dB
+                              </td>
+                              <td>
+                                <Tag tone={statusTone(w.status)}>{w.status}</Tag>
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </Panel>
 
               <Panel

@@ -13,7 +13,7 @@ import {
   splitLine,
 } from '../../lib/chart'
 import { SERVICE_BY_ID } from '../../lib/services'
-import type { ParticleFieldRequest, ParticleFieldResponse } from '../../types'
+import type { ParticleFieldRequest, ParticleFieldResponse, PhysicsView } from '../../types'
 import { Chart } from '../Chart'
 import {
   ErrorState,
@@ -28,7 +28,7 @@ import { PhysicsTabs } from './PhysicsTabs'
 
 interface ParticleMotionProps {
   view: 'particle'
-  onViewChange: (view: 'tank' | 'particle' | 'acidification') => void
+  onViewChange: (view: PhysicsView) => void
   online: boolean | null
   onProbe: () => void
 }

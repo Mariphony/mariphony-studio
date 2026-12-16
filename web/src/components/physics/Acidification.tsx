@@ -12,7 +12,7 @@ import {
   splitLine,
 } from '../../lib/chart'
 import { SERVICE_BY_ID } from '../../lib/services'
-import type { AbsorptionRequest, AbsorptionResponse } from '../../types'
+import type { AbsorptionRequest, AbsorptionResponse, PhysicsView } from '../../types'
 import { Chart } from '../Chart'
 import {
   ErrorState,
@@ -28,7 +28,7 @@ import { PhysicsTabs } from './PhysicsTabs'
 
 interface AcidificationProps {
   view: 'acidification'
-  onViewChange: (view: 'tank' | 'particle' | 'acidification') => void
+  onViewChange: (view: PhysicsView) => void
   online: boolean | null
   onProbe: () => void
 }

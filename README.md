@@ -1,69 +1,52 @@
 # mariphony-studio
 
 <p>
-  <img src="https://img.shields.io/badge/release-v0.1.1-0F0F12?style=flat-square&labelColor=09090B&color=38BDF8" alt="v0.1.1" />
-  <img src="https://img.shields.io/badge/cockpit-5%20Live%20Workspaces-0F0F12?style=flat-square&labelColor=09090B&color=10B981" alt="5 Live Workspaces" />
-  <img src="https://img.shields.io/badge/stack-React%2019%20%C2%B7%20Three.js%20%C2%B7%20MapLibre-0F0F12?style=flat-square&labelColor=09090B&color=F59E0B" alt="React 19 Three.js MapLibre" />
+  <img src="https://img.shields.io/badge/release-v0.2.0-0F0F12?style=flat-square&labelColor=09090B&color=38BDF8" alt="v0.2.0" />
+  <img src="https://img.shields.io/badge/cockpit-React%20%2B%20Three.js%20%2B%20MapLibre-0F0F12?style=flat-square&labelColor=09090B&color=F59E0B" alt="React + Three.js + MapLibre" />
+  <img src="https://img.shields.io/badge/backends-5%20FastAPI%20Services%20(:8000--:8004)-0F0F12?style=flat-square&labelColor=09090B&color=10B981" alt="5 FastAPI Services" />
   <img src="https://img.shields.io/badge/license-Apache--2.0-0F0F12?style=flat-square&labelColor=09090B&color=A1A1AA" alt="Apache-2.0" />
 </p>
 
-**Unified minimalist scientific instrument cockpit and Docker Compose orchestrator for the 8-repository Mariphony marine bioacoustics ecosystem.**
+**Unified minimalist `#09090B` scientific instrument cockpit and Docker Compose orchestrator for the Mariphony marine bioacoustics ecosystem.**
 
-<table>
-  <tr>
-    <td width="50%">
-      <img src="docs/assets/demo-tank-3d.gif" alt="3D Tank Calibrator, Particle Motion & Acidification Demo" width="100%" />
-      <sub><strong>Physics (<code>:8000</code>)</strong> — 3D standing-wave cavity, <code>kr &lt; 1</code> motion, and pH absorption</sub>
-    </td>
-    <td width="50%">
-      <img src="docs/assets/demo-twin-policy.gif" alt="Ocean Twin & Policy Slowdown Corridor Demo" width="100%" />
-      <sub><strong>Ocean Twin (<code>:8003</code>) &amp; Policy (<code>:8004</code>)</strong> — Dark fleet, PCoD, Rulebook <code>2026.1</code>, EIA</sub>
-    </td>
-  </tr>
-</table>
+![Physics 3D Tank Calibrator and 2D Gaussian Beam Ray Tracer Demo](docs/assets/demo-tank-and-raytrace.gif)
 
-`mariphony-studio` unifies all five live Mariphony FastAPI microservices (`:8000`–`:8004`) inside one restrained `#09090B` dark instrument interface built with React 19, TypeScript, Three.js, MapLibre GL, Deck.gl, ECharts 6, and a 60fps Canvas spectrogram engine—with graceful local reference fallbacks whenever a backend is offline.
+`mariphony-studio` connects all five live Mariphony FastAPI microservices (`:8000`–`:8004`) into one distraction-free scientific workbench: 3D standing-wave tank calibration & 2D Gaussian-beam ray tracing (`physics`), Hybrid Millidecade Spectra (HMD) & `DEFENSE_SANITIZED` spectrogram tiling (`vault`), Temperature-Scaled MC-Dropout OOD uncertainty & 3-stem separation (`ai`), non-AIS dark-fleet MapLibre twin & Sobol PCoD sensitivity (`twin`), and NMFS (2024) v3.0 / Southall (2019) weighted compliance & whale-safe routing (`policy`).
 
 ---
 
-## Live Workspace Gallery
+## v0.2.0 Live Workspace Gallery
 
-| Sound Vault (`:8001`) & AI Workbench (`:8002`) | Policy & Routing (`:8004`) |
+| Physics: 2D Gaussian Beam Ray Tracer (`:8000`) | Sound Vault: HMD Spectrum & Open Connectors (`:8001`) |
 | :---: | :---: |
-| ![Sound Vault & AI Demo](docs/assets/demo-vault-ai.gif) | ![Policy & Routing](docs/assets/policy-routing.png) |
+| ![2D Gaussian beam ray trace TL heatmap](docs/assets/physics-ray-trace.png) | ![Sound Vault HMD spectrum and public dataset connectors](docs/assets/vault-hmd-connectors.png) |
 
-<details>
-<summary><strong>Full-Resolution Static Screenshots (All 5 Workspaces)</strong></summary>
-
-- ![3D Tank Calibrator](docs/assets/physics-tank-3d.png)
-- ![Particle Motion](docs/assets/physics-particle-motion.png)
-- ![Acidification](docs/assets/physics-acidification.png)
-- ![Sound Vault Spectrogram](docs/assets/vault-spectrogram-atlas.png)
-- ![AI Workbench](docs/assets/ai-workbench.png)
-- ![Ocean Twin](docs/assets/twin-ocean-map.png)
-
-</details>
+| AI Workbench: Calibrated OOD & 3-Stem Mixer (`:8002`) | Ocean Twin & Policy: Sobol `S_i`/`S_Ti` & NMFS 2024 (`:8003`–`:8004`) |
+| :---: | :---: |
+| ![AI Workbench calibrated probabilities and 3-stem mixer](docs/assets/ai-workbench.png) | ![Policy & Routing NMFS 2024 v3.0 compliance matrix](docs/assets/policy-routing.png) |
 
 ---
 
 ## Quickstart
 
 ```bash
-# Full ecosystem via Docker Compose
+# Full stack via Docker Compose (expects sibling Mariphony repos in parent dir)
 docker compose up --build
 
-# Or local web cockpit (:5173)
-cp .env.example .env && cd web && npm ci && npm run dev
+# Or run the Vite frontend locally against live FastAPI services (:8000-:8004)
+cd web && npm ci && npm run dev
 ```
 
 ---
 
-## Scientific References
+## Scientific References & Citation
 
-| Ecosystem Pillar | Reference |
-| :--- | :--- |
-| Ocean Sound EOV framework & unified workflow | Tyack, P., Akamatsu, T., Boebel, O., Chapuis, L., Debusschere, E., de Jong, C., Erbe, C., Evans, K., Gedamke, J., Gridley, T., Haralabus, G., Jenkins, R., Miksis-Olds, J., Sagen, H., Thomsen, F., Thomisch, K., & Urban, E. (2023). *Ocean Sound Essential Ocean Variable Implementation Plan*. IQOE / SCOR / POGO, Zenodo. https://doi.org/10.5281/zenodo.10067187 |
-| Anthropocene ocean soundscape synthesis | Duarte, C. M., Chapuis, L., Collin, S. P., Costa, D. P., Devassy, R. P., Eguiluz, V. M., Erbe, C., Gordon, T. A. C., Halpern, B. S., Harding, H. R., Havlik, M. N., Meekan, M., Merchant, N. D., Miksis-Olds, J. L., Parsons, M., Predragovic, M., Radford, A. N., Radford, C. A., Simpson, S. D., Slabbekoorn, H., Staaterman, E., Van Opzeeland, I. C., Winderen, J., Zhang, X., & Juanes, F. (2021). The soundscape of the Anthropocene ocean. *Science*, 371(6529), eaba4658. https://doi.org/10.1126/science.aba4658 |
+See [`CITATION.cff`](CITATION.cff) for machine-readable citation metadata (CFF 1.2.0).
+
+- Tyack, P., et al. (2023). *Ocean Sound Essential Ocean Variable Implementation Plan*. IQOE / SCOR / POGO, Zenodo. https://doi.org/10.5281/zenodo.10067187
+- Duarte, C. M., et al. (2021). The soundscape of the Anthropocene ocean. *Science*, 371(6529), eaba4658. https://doi.org/10.1126/science.aba4658
+- Jensen, F. B., Kuperman, W. A., Porter, M. B., & Schmidt, H. (2011). *Computational Ocean Acoustics* (2nd ed.). Springer. https://doi.org/10.1007/978-1-4419-8678-8
+- NOAA / NMFS (2024). *Technical Guidance for Assessing the Effects of Anthropogenic Sound on Marine Mammal Hearing (Version 3.0)*. NOAA Technical Memorandum NMFS-OPR-71.
 
 ---
 

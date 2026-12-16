@@ -29,6 +29,7 @@ import {
   ServiceBanner,
   Tag,
 } from '../WorkspaceShared'
+import { HmdPanel } from '../vault/HmdPanel'
 import { SanitizerPanel } from '../vault/SanitizerPanel'
 
 const MYSTERY_CODES = [
@@ -86,7 +87,7 @@ function toLocalAnnotation(record: MysteryAnnotationRecord): LocalAnnotation {
 export function SoundVault({ online, onProbe }: SoundVaultProps) {
   const service = SERVICE_BY_ID.vault
   const reference = useMemo(() => generateReferenceSpectrogram(), [])
-  const [mode, setMode] = useState<'spectrogram' | 'sanitizer'>('spectrogram')
+  const [mode, setMode] = useState<'spectrogram' | 'hmd' | 'sanitizer'>('spectrogram')
   const [colormap, setColormap] = useState<ColormapId>('ice')
   const [freqScale, setFreqScale] = useState<'linear' | 'log'>('linear')
   const [dbShift, setDbShift] = useState(0)
@@ -351,7 +352,8 @@ export function SoundVault({ online, onProbe }: SoundVaultProps) {
             value={mode}
             onChange={setMode}
             options={[
-              { value: 'spectrogram', label: 'Spectrogram' },
+              { value: 'spectrogram', label: 'Spec' },
+              { value: 'hmd', label: 'HMD' },
               { value: 'sanitizer', label: 'Sanitizer' },
             ]}
           />
@@ -628,6 +630,8 @@ export function SoundVault({ online, onProbe }: SoundVaultProps) {
             onProbe={onProbe}
             colormap={colormap}
           />
+        ) : mode === 'hmd' ? (
+          <HmdPanel sourceId={sourceId} online={online} onProbe={onProbe} />
         ) : (
           <>
             <ServiceBanner
