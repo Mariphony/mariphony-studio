@@ -20,6 +20,7 @@ export function PhysicsTabs({ view, onChange }: PhysicsTabsProps) {
           { value: 'particle', label: 'Particle' },
           { value: 'acidification', label: 'pH' },
           { value: 'raytrace', label: 'Ray Trace' },
+          { value: 'localization', label: 'DOA / TDOA' },
         ]}
       />
     </section>

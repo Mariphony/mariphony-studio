@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { PhysicsView } from '../../types'
 import { Acidification } from '../physics/Acidification'
+import { Localization } from '../physics/Localization'
 import { ParticleMotion } from '../physics/ParticleMotion'
 import { RayTrace } from '../physics/RayTrace'
 import { TankCalibrator } from '../physics/TankCalibrator'
@@ -22,6 +23,16 @@ export function PhysicsWorkspace({ online, onProbe }: PhysicsWorkspaceProps) {
   }
   if (view === 'raytrace') {
     return <RayTrace view="raytrace" onViewChange={setView} online={online} onProbe={onProbe} />
+  }
+  if (view === 'localization') {
+    return (
+      <Localization
+        view="localization"
+        onViewChange={setView}
+        online={online}
+        onProbe={onProbe}
+      />
+    )
   }
   return <TankCalibrator view="tank" onViewChange={setView} online={online} onProbe={onProbe} />
 }

@@ -4,7 +4,53 @@ export type Workspace = 'physics' | 'vault' | 'ai' | 'twin' | 'policy'
 
 export type RiskScore = 'SAFE' | 'CAUTION' | 'SEVERE_ARTIFACT'
 export type BoundaryCondition = 'rigid_all_walls' | 'pressure_release_surface'
-export type PhysicsView = 'tank' | 'particle' | 'acidification' | 'raytrace'
+export type PhysicsView = 'tank' | 'particle' | 'acidification' | 'raytrace' | 'localization'
+
+export interface VectorDoaRequest {
+  pressure: number[]
+  velocity_xyz: number[][]
+  sample_rate_hz: number
+  freq_band_hz?: [number, number] | null
+  pointing_to_source?: boolean
+}
+
+export interface VectorDoaResponse {
+  unit_vector_enu: [number, number, number]
+  azimuth_deg: number
+  elevation_deg: number
+  active_intensity_w_m2: [number, number, number]
+  reactive_intensity_w_m2: [number, number, number]
+  active_to_reactive_ratio: number
+  angular_uncertainty_deg: number
+  field_regime: 'far_field' | 'mixed' | 'near_field_or_standing'
+}
+
+export interface Tdoa3DRequest {
+  sensor_positions_xyz_m: [number, number, number][]
+  delays_s: number[]
+  sound_speed_m_s: number
+  timing_sigma_s?: number
+}
+
+export interface Tdoa3DResponse {
+  position_xyz_m: [number, number, number]
+  gdop: number
+  sigma_xyz_m: [number, number, number]
+  sigma_xy_m: number
+  residual_rms_m: number
+  converged: boolean
+}
+
+export interface LocalizationCorridorResponse {
+  whale_latitude_deg: number
+  whale_longitude_deg: number
+  whale_depth_m: number
+  base_radius_m: number
+  uncertainty_padding_m: number
+  padded_radius_m: number
+  recommended_speed_limit_kn: number
+  source_level_reduction_db: number
+}
 
 export interface AbsorptionRequest {
   temperature_c: number
