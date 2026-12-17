@@ -1,7 +1,7 @@
 # mariphony-studio
 
 <p>
-  <img src="https://img.shields.io/badge/release-v0.2.0-0F0F12?style=flat-square&labelColor=09090B&color=38BDF8" alt="v0.2.0" />
+  <img src="https://img.shields.io/badge/release-v0.2.0-0F0F12?style=flat-square&labelColor=09090B&color=38BDF8" alt="v0.2.0" /> [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25317163.svg)](https://doi.org/10.5281/zenodo.25317163)
   <img src="https://img.shields.io/badge/cockpit-React%20%2B%20Three.js%20%2B%20MapLibre-0F0F12?style=flat-square&labelColor=09090B&color=F59E0B" alt="React + Three.js + MapLibre" />
   <img src="https://img.shields.io/badge/backends-5%20FastAPI%20Services%20(:8000--:8004)-0F0F12?style=flat-square&labelColor=09090B&color=10B981" alt="5 FastAPI Services" />
   <img src="https://img.shields.io/badge/license-Apache--2.0-0F0F12?style=flat-square&labelColor=09090B&color=A1A1AA" alt="Apache-2.0" />
