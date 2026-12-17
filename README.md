@@ -29,6 +29,8 @@
 
 ## Quickstart
 
+Includes the **DOA / TDOA Localization** sub-view inside Physics Workspace (`:8000`) with polar bearing rose, 5-hydrophone `2σ` error ellipse, and 1-click Policy slowdown corridor preview (`:8004`).
+
 ```bash
 # Full stack via Docker Compose (expects sibling Mariphony repos in parent dir)
 docker compose up --build
